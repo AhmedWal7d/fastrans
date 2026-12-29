@@ -1,588 +1,896 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FasTrans — Sea, Air & Road Freight</title>
-<meta name="description" content="FasTrans moves freight across Egypt, the Gulf and Europe: ocean, air and road freight with customs clearance and live shipment tracking.">
-<meta name="theme-color" content="#10141A">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#10141A;--coal:#171D25;--coal-2:#1F2731;--line:#2B333E;--line-2:#DCD8D0;
-  --paper:#F6F5F2;--white:#fff;--orange:#FF6A2B;--orange-2:#E4541B;--muted:#8B95A3;
-  --muted-2:#5C6672;--max:1220px;--r:6px;
-  --ease:cubic-bezier(.2,.7,.3,1);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html,body{overflow-x:hidden}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-h1,h2,h3,h4{margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.12;letter-spacing:-.02em}
-p{margin:0}
-ul{margin:0;padding:0;list-style:none}
-:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.eyebrow{font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:26px;height:2px;background:var(--orange)}
+	<meta charset="UTF-8">
+	<title>Index</title>
+	<meta name="description" content="FasTrans - Logistics & Delivery Company HTML template">
+	<meta name="keywords"
+		content="cargo, clean, contractor, corporate, freight, industry, localization, logistics, page builder, shipment, transport, transportation, truck, trucking">
+	<meta name="author" content="Themexriver">
+	<link rel="shortcut icon" href="assets/img/logo/ficon.png" type="image/x-icon">
+	<!-- Mobile Specific Meta -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-#loadbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--orange);z-index:200;transition:width .4s var(--ease),opacity .4s}
-#loadbar.done{width:100%;opacity:0}
-
-/* top bar */
-.top{background:var(--coal);color:#AEB8C4;font-size:12.5px;border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px;flex-wrap:wrap}
-.top ul{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.top a:hover{color:#fff}
-.top .dot{width:6px;height:6px;border-radius:50%;background:#3FBF7F;display:inline-block;margin-right:7px}
-.top svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px;opacity:.8}
-
-/* header */
-.head{position:sticky;top:0;z-index:120;background:rgba(16,20,26,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
-.brand{display:flex;align-items:center;gap:11px;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em}
-.brand .mark{width:36px;height:36px;background:var(--orange);display:grid;place-items:center;border-radius:4px}
-.brand .mark svg{width:19px;height:19px}
-.brand small{display:block;font-family:Inter,sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#8C97A5;line-height:1.2}
-.nav{display:flex;align-items:center;gap:26px}
-.nav a{font-size:14px;color:#C3CCD7;font-weight:500;position:relative;padding:4px 0}
-.nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--orange);transition:width .25s var(--ease)}
-.nav a:hover{color:#fff}
-.nav a:hover::after{width:100%}
-.head-cta{display:flex;align-items:center;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px;padding:13px 22px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .18s var(--ease),border-color .2s}
-.btn svg{width:16px;height:16px}
-.btn-orange{background:var(--orange);color:#1A0D05}
-.btn-orange:hover{background:#FF7F49;transform:translateY(-1px)}
-.btn-ghost{background:transparent;color:#fff;border-color:#3A434F}
-.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.05)}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:var(--coal-2)}
-.burger{display:none;width:42px;height:42px;border:1px solid #3A434F;background:transparent;border-radius:var(--r);color:#fff;cursor:pointer;align-items:center;justify-content:center}
-.burger svg{width:20px;height:20px}
-.mnav{display:none}
-
-/* hero */
-.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 82% 12%,rgba(255,106,43,.16),transparent 70%);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;padding:76px 0 64px}
-.hero h1{font-size:clamp(2.3rem,4.6vw,3.9rem);margin:20px 0 18px}
-.hero h1 span{color:var(--orange)}
-.hero p.sub{color:#B4BFCC;font-size:17px;max-width:46ch}
-.track{margin-top:32px;background:rgba(255,255,255,.04);border:1px solid #2F3844;border-radius:10px;padding:18px}
-.track label{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#8C97A5;font-family:"Space Grotesk",sans-serif;font-weight:600;margin-bottom:10px}
-.track .row{display:flex;gap:8px}
-.track input{flex:1;background:#0B0F14;border:1px solid #333D49;border-radius:var(--r);color:#fff;font:inherit;font-size:14px;padding:13px 15px;min-width:0}
-.track input::placeholder{color:#6E7885}
-.track input:focus{outline:none;border-color:var(--orange)}
-.track .btn{white-space:nowrap}
-.track-out{display:none;margin-top:16px;border-top:1px solid #2A333E;padding-top:16px}
-.track-out.show{display:block;animation:fade .35s var(--ease)}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.track-out .id{font-family:"Space Grotesk",sans-serif;font-size:13px;color:#8C97A5}
-.track-out .id b{color:#fff;letter-spacing:.04em}
-.tl{margin-top:14px;display:grid;gap:0}
-.tl li{display:grid;grid-template-columns:22px 1fr;gap:12px;position:relative;padding-bottom:14px}
-.tl li:last-child{padding-bottom:0}
-.tl li::before{content:"";position:absolute;left:10px;top:16px;bottom:0;width:2px;background:#2A333E}
-.tl li:last-child::before{display:none}
-.tl .pip{width:12px;height:12px;border-radius:50%;border:2px solid #46505D;background:var(--ink);margin-left:4px;margin-top:4px;z-index:1}
-.tl li.done .pip{border-color:var(--orange);background:var(--orange)}
-.tl li.now .pip{border-color:var(--orange);background:var(--orange);box-shadow:0 0 0 4px rgba(255,106,43,.18)}
-.tl b{font-size:13.5px;font-weight:600;display:block}
-.tl span{font-size:12px;color:#8C97A5}
-.hero-visual{position:relative}
-.hero-img{border-radius:8px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(0,0,0,.9);aspect-ratio:4/3.3}
-.hero-img img{width:100%;height:100%;object-fit:cover}
-.hero-tag{position:absolute;left:-18px;bottom:26px;background:var(--orange);color:#1A0D05;padding:14px 18px;border-radius:6px;font-family:"Space Grotesk",sans-serif;font-weight:600;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
-.hero-tag b{display:block;font-size:24px;line-height:1.1}
-.hero-tag span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
-.stats{background:var(--coal);border-top:1px solid var(--line)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0}
-.stat{padding:26px 24px;border-left:1px solid var(--line)}
-.stat:first-child{border-left:0}
-.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:700;color:#fff;line-height:1.1}
-.stat b i{font-style:normal;color:var(--orange)}
-.stat span{font-size:12px;color:#8C97A5;letter-spacing:.06em;text-transform:uppercase}
-
-/* sections */
-.sec{padding:84px 0}
-.sec-head{max-width:640px;margin-bottom:44px}
-.sec-head h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin:16px 0 12px}
-.sec-head p{color:var(--muted-2);font-size:16px}
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.svc{background:#fff;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
-.svc:hover{transform:translateY(-4px);box-shadow:0 24px 48px -34px rgba(16,20,26,.5);border-color:#C9C3B8}
-.svc .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#E6E2DA}
-.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.svc:hover .ph img{transform:scale(1.06)}
-.svc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(16,20,26,.55));}
-.svc .num{position:absolute;top:12px;left:12px;z-index:2;font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:600;color:#fff;background:rgba(16,20,26,.6);padding:4px 8px;border-radius:3px;letter-spacing:.08em}
-.svc .bd{padding:20px 20px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.svc h3{font-size:18px}
-.svc p{font-size:13.5px;color:var(--muted-2);line-height:1.6}
-.svc .meta{margin-top:auto;padding-top:14px;font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:600;color:var(--orange);letter-spacing:.04em;display:flex;align-items:center;gap:6px}
-.svc .meta svg{width:13px;height:13px}
-
-
-/* how */
-.how{background:var(--coal);color:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.how .sec-head h2{color:#fff}
-.how .sec-head p{color:#A6B1BE}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
-.step{position:relative;padding-top:28px;border-top:1px solid #333C48}
-.step::before{counter-increment:s;content:"0" counter(s);font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:600;color:var(--orange);letter-spacing:.1em;position:absolute;top:-10px;background:var(--coal);padding-right:12px}
-.step h3{font-size:19px;margin-bottom:8px}
-.step p{font-size:14px;color:#A6B1BE}
-
-/* network */
-.lanes{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.lane-table{width:100%;border-collapse:collapse;font-size:14px}
-.lane-table th{text-align:left;font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:600;padding:0 0 12px;border-bottom:1px solid var(--line-2)}
-.lane-table td{padding:14px 0;border-bottom:1px solid #E9E5DD}
-.lane-table tr:hover td{background:#FBF9F5}
-.lane-table .lane-name{font-weight:600}
-.lane-table .mode{font-family:"Space Grotesk",sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
-.lane-table .days{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--ink);white-space:nowrap}
-.map-card{background:var(--ink);border-radius:10px;padding:28px;color:#fff;position:relative;overflow:hidden}
-.map-card::before{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/44px 44px,
-  linear-gradient(0deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/44px 44px;
-  opacity:.55}
-.map-card h3{font-size:20px;margin-bottom:10px;position:relative}
-.map-card p{font-size:13.5px;color:#A6B1BE;position:relative}
-.map-card ul{position:relative;margin-top:22px;display:grid;gap:12px}
-.map-card li{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;border-bottom:1px dashed #2E3843;padding-bottom:10px}
-.map-card li:last-child{border:0;padding-bottom:0}
-.map-card li b{font-family:"Space Grotesk",sans-serif;color:var(--orange);font-size:13px}
-
-/* quote */
-.quote{background:#fff;border-top:1px solid var(--line-2)}
-.quote .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;padding:84px 0}
-.quote h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:16px 0 14px}
-.quote p.lead{color:var(--muted-2);font-size:15.5px;max-width:42ch}
-.quote ul.pts{margin-top:26px;display:grid;gap:12px}
-.quote ul.pts li{display:flex;gap:11px;font-size:14px;align-items:flex-start}
-.quote ul.pts svg{width:17px;height:17px;color:var(--orange);flex:none;margin-top:3px}
-.form-card{background:var(--paper);border:1px solid var(--line-2);border-radius:10px;padding:28px}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
-.field label{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--muted-2)}
-.field input,.field select{border:1px solid #D5D0C6;border-radius:var(--r);background:#fff;padding:12px 13px;font:inherit;font-size:14px;color:var(--ink);appearance:none}
-.field select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235C6672' stroke-width='2'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
-.field input:focus,.field select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(16,20,26,.07)}
-.form-card .btn{width:100%;margin-top:18px;padding:15px}
-.form-card .fine{font-size:11.5px;color:var(--muted-2);margin-top:12px;text-align:center}
-.est{margin-top:14px;background:#101820;color:#fff;border-radius:var(--r);padding:14px 16px;font-size:13px;display:none}
-.est.show{display:block}
-.est b{font-family:"Space Grotesk",sans-serif;color:var(--orange);font-size:17px}
-
-/* footer */
-footer{background:var(--ink);color:#9AA6B4;padding:64px 0 0}
-.fgrid4{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:36px}
-footer h4{color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:"Space Grotesk",sans-serif;margin-bottom:16px}
-footer p{font-size:13.5px;line-height:1.8}
-footer ul{display:grid;gap:10px}
-footer li a{font-size:13.5px;color:#9AA6B4}
-footer li a:hover{color:#fff}
-.fbrand{display:flex;align-items:center;gap:10px;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;margin-bottom:14px}
-.fbrand .mark{width:32px;height:32px;background:var(--orange);display:grid;place-items:center;border-radius:4px}
-.fbrand svg{width:17px;height:17px}
-.certs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.certs span{border:1px solid #333C48;border-radius:3px;padding:4px 9px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-family:"Space Grotesk",sans-serif;color:#C3CCD7}
-.fbot{margin-top:44px;border-top:1px solid #262E38;padding:18px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px}
-.fbot a{color:#C3CCD7}
-.fbot a:hover{color:#fff}
-
-/* utility */
-#toTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#1A0D05;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s var(--ease);z-index:90}
-#toTop.show{opacity:1;visibility:visible;transform:none}
-#toTop svg{width:18px;height:18px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#101820;color:#fff;border-left:3px solid var(--orange);padding:13px 20px;border-radius:6px;font-size:13.5px;box-shadow:0 20px 40px -20px rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:.3s var(--ease);z-index:110;max-width:calc(100% - 40px)}
-#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.skel{position:relative;overflow:hidden;background:#E6E2DA}
-.skel img{opacity:0;transition:opacity .5s}
-.skel.loaded img{opacity:1}
-.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#E6E2DA 30%,#F3F0EA 50%,#E6E2DA 70%);background-size:200% 100%;animation:sh 1.4s linear infinite;transition:opacity .5s}
-.skel.loaded::after{opacity:0;pointer-events:none}
-@keyframes sh{from{background-position:200% 0}to{background-position:-200% 0}}
-
-@media (max-width:1080px){
-  .hero .wrap{grid-template-columns:1fr;gap:40px;padding:56px 0}
-  .hero-visual{max-width:560px}
-  .services{grid-template-columns:repeat(2,1fr)}
-  .lanes{grid-template-columns:1fr;gap:32px}
-  .quote .wrap{grid-template-columns:1fr;gap:32px;padding:64px 0}
-  .fgrid4{grid-template-columns:1fr 1fr}
-}
-@media (max-width:860px){
-  .nav,.head-cta .btn-ghost,.head-cta .btn-orange{display:none}
-  .burger{display:flex}
-  .stats .wrap{grid-template-columns:1fr 1fr}
-  .stat{border-top:1px solid var(--line)}
-  .stat:nth-child(1),.stat:nth-child(2){border-top:0}
-  .stat:nth-child(odd){border-left:0}
-  .steps{grid-template-columns:1fr;gap:34px}
-  .sec{padding:60px 0}
-  .mnav{display:block;position:fixed;inset:0;background:var(--ink);z-index:150;padding:22px;transform:translateY(-100%);transition:transform .3s var(--ease);overflow-y:auto}
-  .mnav.open{transform:none}
-  .mnav .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
-  .mnav ul{display:grid;gap:4px}
-  .mnav a{display:block;padding:15px 0;border-bottom:1px solid #262E38;font-family:"Space Grotesk",sans-serif;font-size:20px;color:#fff}
-  .mnav .btn{width:100%;margin-top:22px}
-  .mclose{width:42px;height:42px;border:1px solid #3A434F;background:transparent;color:#fff;border-radius:6px;cursor:pointer;display:grid;place-items:center}
-}
-@media (max-width:560px){
-  .wrap{width:calc(100% - 32px)}
-  .top ul:nth-child(2){display:none}
-  .top li:nth-child(3){display:none}
-  .hero h1{font-size:2.1rem}
-  .hero-tag{left:auto;right:14px;bottom:-16px;padding:11px 14px}
-  .hero-tag b{font-size:19px}
-  .services{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:1fr}
-  .track .row{flex-direction:column}
-  .track .btn{width:100%}
-  .fgrid4{grid-template-columns:1fr;gap:28px}
-  .stat b{font-size:24px}
-  #toTop{right:16px;bottom:16px}
-}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-
-</style>
+	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="assets/css/fontawesome-all.css">
+	<link rel="stylesheet" href="assets/css/flaticon.css">
+	<link rel="stylesheet" href="assets/css/jquery-ui.css">
+	<link rel="stylesheet" href="assets/css/animate.css">
+	<link rel="stylesheet" href="assets/css/nice-select.css">
+	<link rel="stylesheet" href="assets/css/video.min.css">
+	<link rel="stylesheet" href="assets/css/jquery.mCustomScrollbar.min.css">
+	<link rel="stylesheet" href="assets/css/slick.css">
+	<link rel="stylesheet" href="assets/css/rs6.css">
+	<link rel="stylesheet" href="assets/css/slick-theme.css">
+	<link rel="stylesheet" href="assets/css/all.css">
+	<link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
-<div id="loadbar"></div>
+	<div id="preloader"></div>
+	<div class="up">
+		<a href="#" class="scrollup text-center d-center">
+			<i class="fa-solid fa-arrow-up text-white"></i>
+			  
+		</a>
+	</div>
+	<div class="posion-w">
+		<img src="https://png.pngtree.com/png-vector/20221018/ourmid/pngtree-whatsapp-phone-icon-png-image_6315989.png" />
+	</div>
+	<!-- Start of header section
+	============================================= -->
+	<header id="ft-header" class="ft-header-section header-style-three">
+		<div class="container">
+			<div class="ft-header-content position-relative">
+				<div class="ft-header-top d-flex justify-content-start ul-li">
+					<ul>
+						<li><i class="fa fa-envelope" aria-hidden="true"></i>    fastrans@gmail.com  </li>
+						<li>  <i class="fa-solid fa-phone"></i>
+							012973442255</li>
+						<li>    <i class="fa-brands fa-whatsapp font-18 mx-2"></i>  0129734452544</li>
+					</ul>
+				</div>
+				<div class="ft-header-main-menu d-flex align-items-center justify-content-between">
+					<div class="ft-brand-logo">
+						<a href="#"><img src="assets/img/logo/shreen.png" alt=""></a>
+					</div>
+					<div class="ft-header-main-menu-cta  d-flex align-items-center">
+						<nav class="ft-main-navigation clearfix ul-li">
+							<ul id="ft-main-nav" class="nav navbar-nav clearfix">
+								<li class="dropdown">
+									<a href="index.html">Home</a>
+								
+								</li>
+								<li><a href="about.html">About</a></li>
+							
+								<li class="dropdown">
+									<li><a href="contact.html">Contact</a></li>
+								
+								</li>
+								<li class="dropdown">
+									<li><a href="shipments.html">shipments </a></li>
+						
+								</li>
+								<li class="dropdown">
+									<li><a href="Ourservices.html">Our services</a></li>
+								
+								</li>
+								<li class="dropdown">
+									<li><a href="workingmethods.html">working methods</a></li>
+								
+								</li>
+							</ul>
+						</nav>
+				
+					</div>
+				</div>
+				<div class="mobile_menu position-relative">
+					<div class="mobile_menu_button open_mobile_menu">
+						<i class="fa-solid fa-bars"></i>
+					</div>
+					<div class="mobile_menu_wrap">
+						<div class="mobile_menu_overlay open_mobile_menu"></div>
+						<div class="mobile_menu_content">
+							<div class="mobile_menu_close open_mobile_menu">
+								<i class="fa-solid fa-xmark"></i>
+							</div>
+							<div class="m-brand-logo">
+								<a href="#"><img src="assets/img/logo/shreen.png" alt=""></a>
+							</div>
+							<nav class="mobile-main-navigation  clearfix ul-li">
+								<ul id="m-main-nav" class="navbar-nav text-capitalize clearfix">
+									<li class="dropdown">
+										<a href="index.html">Home</a>
+									
+									</li>
+									<li><a href="about.html">About</a></li>
+								
+									<li class="dropdown">
+										<li><a href="contact.html">Contact</a></li>
+									
+									</li>
+									<li class="dropdown">
+										<li><a href="shipments.html">shipments </a></li>
+							
+									</li>
+									<li class="dropdown">
+										<li><a href="Ourservices.html">Our services</a></li>
+									
+									</li>
+									<li class="dropdown">
+										<li><a href="workingmethods.html">working methods</a></li>
+									
+									</li>
+								</ul>
+							</nav>
+						</div>
+					</div>
+					<!-- /Mobile-Menu -->
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- End of header section  ============================================= -->
+	
 
-<div class="top">
-  <div class="wrap">
-    <ul>
-      <li><span class="dot"></span>Operations desk open 24/7</li>
-      <li><a href="tel:+2035550180">+20 3 555 0180</a></li>
-      <li><a href="mailto:ops@fastrans.example">ops@fastrans.example</a></li>
-    </ul>
-    <ul>
-      <li><a href="#track">Track a shipment</a></li>
-      <li><a href="#quote">Get a quote</a></li>
-    </ul>
-  </div>
-</div>
 
-<header class="head">
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1A0D05" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
-      <span>FasTrans<small>Freight &amp; clearance</small></span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#how">How it works</a>
-      <a href="#network">Network</a>
-      <a href="#track">Tracking</a>
-    </nav>
-    <div class="head-cta">
-      <a class="btn btn-ghost" href="#track">Track shipment</a>
-      <a class="btn btn-orange" href="#quote">Get a quote</a>
-      <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
+	
+	<!-- Start of Slider section
+	============================================= -->
 
-<div class="mnav" id="mnav" aria-hidden="true">
-  <div class="mhead">
-    <span class="brand" style="font-size:19px"><span class="mark" style="width:32px;height:32px"><svg viewBox="0 0 24 24" fill="none" stroke="#1A0D05" stroke-width="2"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/></svg></span>FasTrans</span>
-    <button class="mclose" type="button" id="mclose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <ul>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#how">How it works</a></li>
-    <li><a href="#network">Network</a></li>
-    <li><a href="#track">Tracking</a></li>
-    <li><a href="#quote">Get a quote</a></li>
-  </ul>
-  <a class="btn btn-orange" href="#quote">Get a quote</a>
-</div>
+	<!-- Start of Slider section
+	============================================= -->
+	<section id="ft-slider-3" class="ft-slider-section-3">
+		<rs-module-wrap id="rev_slider_29_1_wrapper" data-alias="slider-8" data-source="gallery"
+			style="visibility:hidden;background:transparent;padding:0;margin:0px auto;margin-top:0;margin-bottom:0;">
+			<rs-module id="rev_slider_29_1" style="" data-version="6.5.8">
+				<rs-slides>
+					<rs-slide style="position: absolute;" data-key="rs-76" data-title="Slide"
+						data-thumb="assets/slider1-50x100.png" data-in="o:0;" data-out="a:false;">
+						<img src="assets/slider1.png" alt="img" title="slider1" width="1920" height="989"
+							class="rev-slidebg tp-rs-img d-none d-lg-block" data-no-retina>
+						<!--
+--><rs-layer id="slider-29-slide-76-layer-0" data-type="text" data-color="#fa3b0e" data-rsp_ch="on"
+							data-xy="xo:0,10px,7px,15px;yo:270px,222px,168px,104px;"
+							data-text="w:normal;s:20,16,12,16;l:25,20,15,16;fw:500;" data-frame_0="x:-100%;"
+							data-frame_0_mask="u:t;" data-frame_1="sp:1500;" data-frame_1_mask="u:t;"
+							data-frame_999="o:0;st:w;"
+							style="z-index:5;font-family:'Roboto';text-transform:uppercase;">   . a long established fact that a reader will be distracted by .
+						</rs-layer><!--
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow">Sea · Air · Road freight</span>
-        <h1>Freight that moves<br>on <span>your schedule</span>.</h1>
-        <p class="sub">FasTrans moves cargo between Egypt, the Gulf and Europe — ocean, air and road freight, customs clearance and live tracking under one roof.</p>
-        <div class="track" id="track">
-          <label for="trackInput">Track a shipment</label>
-          <div class="row">
-            <input id="trackInput" type="text" placeholder="e.g. FT-2481-092" autocomplete="off">
-            <button class="btn btn-orange" type="button" id="trackBtn">Track</button>
-          </div>
-          <div class="track-out" id="trackOut" aria-live="polite">
-            <div class="id">Shipment <b id="trackId">FT-2481-092</b> · Alexandria → Jeddah</div>
-            <ul class="tl">
-              <li class="done"><span class="pip"></span><div><b>Booked &amp; documents issued</b><span>Alexandria, 14 Dec · 09:20</span></div></li>
-              <li class="done"><span class="pip"></span><div><b>Loaded at Alexandria port</b><span>Vessel MSC Layla · 16 Dec · 22:40</span></div></li>
-              <li class="now"><span class="pip"></span><div><b>In transit — Red Sea</b><span>ETA Jeddah 21 Dec</span></div></li>
-              <li><span class="pip"></span><div><b>Customs clearance</b><span>Pending arrival</span></div></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-img skel"><img src="https://images.unsplash.com/photo-1605732562742-3023a888e56e?w=1000&q=75&auto=format&fit=crop" alt="Stacked orange shipping containers at a port" width="1000" height="825"></div>
-        <div class="hero-tag"><b>98.6%</b><span>On-time delivery</span></div>
-      </div>
-    </div>
-  </section>
+							--><rs-layer id="slider-29-slide-76-layer-1" data-type="text" data-rsp_ch="on"
+							data-xy="xo:0,9px,6px,15px;yo:325px,268px,203px,128px;"
+							data-text="w:normal;s:60,49,37,30;l:65,53,40,30;fw:700;" data-frame_0="o:1;"
+							data-frame_0_chars="d:5;x:105%;o:1;rY:45deg;rZ:90deg;" data-frame_0_mask="u:t;"
+							data-frame_1="st:1000;sp:1200;" data-frame_1_chars="e:power4.inOut;d:10;rZ:0deg;"
+							data-frame_1_mask="u:t;" data-frame_999="o:0;st:w;"
+							style="z-index:6;font-family:'Poppins'; padding-bottom: 10px;"> 	Energy. tional <br />
+							and energy.
+						</rs-layer><!--
 
-  <section class="stats">
-    <div class="wrap">
-      <div class="stat"><b>12<i>+</i></b><span>Years moving freight</span></div>
-      <div class="stat"><b>38</b><span>Active lanes</span></div>
-      <div class="stat"><b>98.6<i>%</i></b><span>On-time delivery</span></div>
-      <div class="stat"><b>2,400</b><span>Shipments a month</span></div>
-    </div>
-  </section>
+							--><rs-layer id="slider-29-slide-76-layer-2" data-type="text" data-rsp_ch="on"
+							data-xy="xo:0,11px,8px,15px;yo:485px,400px,303px,198px;"
+							data-text="w:normal;s:20,16,12,16;l:25,20,15,20;" data-frame_0="x:-175%;o:1;"
+							data-frame_0_mask="u:t;x:100%;" data-frame_1="e:power3.out;st:1200;sp:1500;"
+							data-frame_1_mask="u:t;" data-frame_999="o:0;st:w;"
+							style="z-index:7;font-family:'Roboto';"> a long established fact that a reader will be distracted by 
+							Stobart<br />
+							a long established fact that a reader will be distracted by 
+						</rs-layer><!--
 
-  <section class="sec" id="services">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">What we move</span>
-        <h2>Four services, one operations desk.</h2>
-        <p>Every shipment gets a named coordinator, one reference number and one invoice — whichever way it travels.</p>
-      </div>
-      <div class="services">
-        <article class="svc">
-          <div class="ph skel"><span class="num">01</span><img src="https://images.unsplash.com/photo-1769837496184-32831581c55a?w=700&q=70&auto=format&fit=crop" alt="Container ship at a port with cranes" loading="lazy"></div>
-          <div class="bd">
-            <h3>Ocean freight</h3>
-            <p>FCL and LCL sailings from Alexandria and Damietta to Jeddah, Dubai, Piraeus and Genoa. Weekly departures, fixed cut-offs.</p>
-            <span class="meta">From 6 days transit</span>
-          </div>
-        </article>
-        <article class="svc">
-          <div class="ph skel"><span class="num">02</span><img src="https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=700&q=70&auto=format&fit=crop" alt="Cargo aircraft on the apron" loading="lazy"></div>
-          <div class="bd">
-            <h3>Air freight</h3>
-            <p>Time-critical cargo out of Cairo and Alexandria airports, with temperature control and 24-hour uplift on priority lanes.</p>
-            <span class="meta">From 24 hours door-to-door</span>
-          </div>
-        </article>
-        <article class="svc">
-          <div class="ph skel"><span class="num">03</span><img src="https://images.unsplash.com/photo-1670509295484-df0c2512fec4?w=700&q=70&auto=format&fit=crop" alt="White semi-truck with an orange trailer on a highway" loading="lazy"></div>
-          <div class="bd">
-            <h3>Road freight</h3>
-            <p>FTL and LTL across Egypt and to Libya and Sudan. Live GPS on every truck, temperature-controlled trailers on request.</p>
-            <span class="meta">Same-day collection</span>
-          </div>
-        </article>
-        <article class="svc">
-          <div class="ph skel"><span class="num">04</span><img src="https://images.unsplash.com/photo-1672552226380-486fe900b322?w=700&q=70&auto=format&fit=crop" alt="Warehouse aisles with pallets and boxes" loading="lazy"></div>
-          <div class="bd">
-            <h3>Customs &amp; warehousing</h3>
-            <p>Brokerage, HS classification and bonded storage at Alexandria. We file, clear and release without you chasing paperwork.</p>
-            <span class="meta">Clearance in 48 hours</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+							--><a id="slider-29-slide-76-layer-3" class="rs-layer rev-btn" href="" target="_blank"
+							rel="noopener" data-type="button" data-rsp_ch="on"
+							data-xy="xo:0,11px,8px,15px;yo:580px,478px,363px,250px;"
+							data-text="w:normal;s:15,12,9,14;l:50,41,31,40;fw:700;a:center;"
+							data-dim="w:200px,165px,125px,150px;h:50px,41px,31px,40px;minh:0px,none,none,none;"
+							data-padding="r:25,21,16,10;l:25,21,16,10;" data-frame_0="x:100%;" data-frame_0_mask="u:t;"
+							data-frame_1="st:1500;sp:1500;" data-frame_1_mask="u:t;" data-frame_999="o:0;st:w;"
+							data-frame_hover="bgc:#ff3a2d;gs:sliding;bor:0px,0px,0px,0px;bri:120%;"
+							style="z-index:8;background-color:#F88218;font-family:'Poppins';text-transform:uppercase;cursor:pointer;"><i
+								class="fas fa-cog mx-1"></i>  View services
+						</a><!--
 
-  <section class="sec how" id="how">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">How it works</span>
-        <h2>Three steps from quote to delivery.</h2>
-        <p>No account to create, no forms to chase. You get a coordinator, a reference number and updates until the cargo is signed for.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><h3>Book and confirm</h3><p>Send the route, weight and cargo type. You get a firm quote and a booking reference the same working day.</p></div>
-        <div class="step"><h3>We clear and move</h3><p>We handle the paperwork, the port or airport slot and the customs file, then move the cargo on the agreed lane.</p></div>
-        <div class="step"><h3>Tracked to the door</h3><p>Status updates at every handover, a POD on delivery, and the full file archived for your records.</p></div>
-      </div>
-    </div>
-  </section>
+							--><rs-layer id="slider-29-slide-76-layer-5" data-type="image" data-rsp_ch="on"
+							data-xy="x:r;xo:-181px,-149px,-113px,-191px;y:b;yo:90px,74px,56px,-15px;"
+							data-text="w:normal;s:20,16,12,7;l:0,20,15,9;"
+							data-dim="w:1034px,853px,648px,400px;h:599px,494px,375px,232px;" data-basealign="slide"
+							data-frame_0="x:50,41,31,19;" data-frame_1="st:1700;sp:1500;" data-frame_999="o:0;st:w;"
+							style="z-index:9;"><img src="assets/s-truck-1.png" alt="Img" class="tp-rs-img d-none d-lg-block" width="1034"
+								height="599" data-no-retina>
+						</rs-layer><!--
+							--> </rs-slide>
+					<rs-slide style="position: absolute;" data-key="rs-77" data-title="Slide"
+						data-thumb="assets/slider1-50x100.png" data-in="o:0;" data-out="a:false;">
+						<img src="assets/slider1.png" alt="img" title="slider1" width="1920" height="989"
+							class="rev-slidebg tp-rs-img d-none d-lg-block" data-no-retina>
+						<!--
+--><rs-layer id="slider-29-slide-77-layer-0" data-type="text" data-color="#fa3b0e" data-rsp_ch="on"
+							data-xy="xo:0,10px,7px,15px;yo:270px,222px,168px,104px;"
+							data-text="w:normal;s:20,16,12,16;l:25,20,15,16;fw:500;" data-frame_0="x:-100%;"
+							data-frame_0_mask="u:t;" data-frame_1="sp:1500;" data-frame_1_mask="u:t;"
+							data-frame_999="o:0;st:w;"
+							style="z-index:5;font-family:'Roboto';text-transform:uppercase;"> a long established 
+							
+						</rs-layer><!--
 
-  <section class="sec" id="network">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Network</span>
-        <h2>Lanes we run every week.</h2>
-        <p>Fixed schedules on the corridors our clients ship most, with space held for spot bookings.</p>
-      </div>
-      <div class="lanes">
-        <div>
-          <table class="lane-table">
-            <thead><tr><th>Lane</th><th>Mode</th><th>Transit</th></tr></thead>
-            <tbody>
-              <tr><td class="lane-name">Alexandria → Jeddah</td><td class="mode">Ocean</td><td class="days">6 days</td></tr>
-              <tr><td class="lane-name">Alexandria → Dubai</td><td class="mode">Ocean</td><td class="days">9 days</td></tr>
-              <tr><td class="lane-name">Cairo → Riyadh</td><td class="mode">Air</td><td class="days">24 hours</td></tr>
-              <tr><td class="lane-name">Cairo → Piraeus</td><td class="mode">Air</td><td class="days">2 days</td></tr>
-              <tr><td class="lane-name">Alexandria → Benghazi</td><td class="mode">Road</td><td class="days">3 days</td></tr>
-              <tr><td class="lane-name">Cairo → Khartoum</td><td class="mode">Road</td><td class="days">5 days</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="map-card">
-          <h3>Offices and agents</h3>
-          <p>Own operations in Egypt, with vetted agents on every lane we sell.</p>
-          <ul>
-            <li><span>Alexandria — head office &amp; bonded warehouse</span><b>HQ</b></li>
-            <li><span>Cairo — air freight desk</span><b>CAI</b></li>
-            <li><span>Damietta — port operations</span><b>DAM</b></li>
-            <li><span>Jeddah — agent</span><b>JED</b></li>
-            <li><span>Dubai — agent</span><b>DXB</b></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+							--><rs-layer id="slider-29-slide-77-layer-1" data-type="text" data-rsp_ch="on"
+							data-xy="xo:0,9px,6px,15px;yo:325px,268px,203px,128px;"
+							data-text="w:normal;s:60,49,37,30;l:65,53,40,30;fw:700;" data-frame_0="o:1;"
+							data-frame_0_chars="d:5;x:105%;o:1;rY:45deg;rZ:90deg;" data-frame_0_mask="u:t;"
+							data-frame_1="st:1000;sp:1200;" data-frame_1_chars="e:power4.inOut;d:10;rZ:0deg;"
+							data-frame_1_mask="u:t;" data-frame_999="o:0;st:w;"
+							style="z-index:6;font-family:'Poppins'; padding-bottom: 10px;"> Energy. Transnal <br />
+							and energy.
+						</rs-layer><!--
 
-  <section class="quote" id="quote">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow">Get a quote</span>
-        <h2>Tell us the route. We answer the same day.</h2>
-        <p class="lead">Fill in the basics and we come back with an all-in rate: freight, clearance, handling and delivery to the door.</p>
-        <ul class="pts">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Firm rates, no surcharges added after booking</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>A named coordinator from the first email</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Customs paperwork handled in-house</li>
-        </ul>
-      </div>
-      <form class="form-card" id="quoteForm" novalidate>
-        <div class="fgrid">
-          <div class="field"><label for="qFrom">From</label><input id="qFrom" type="text" placeholder="Alexandria, EG" required></div>
-          <div class="field"><label for="qTo">To</label><input id="qTo" type="text" placeholder="Jeddah, SA" required></div>
-          <div class="field"><label for="qMode">Mode</label>
-            <select id="qMode">
-              <option value="ocean">Ocean freight</option>
-              <option value="air">Air freight</option>
-              <option value="road">Road freight</option>
-            </select>
-          </div>
-          <div class="field"><label for="qWeight">Weight (kg)</label><input id="qWeight" type="number" min="1" step="1" placeholder="850" required></div>
-          <div class="field full"><label for="qEmail">Email</label><input id="qEmail" type="email" placeholder="you@company.com" required></div>
-        </div>
-        <button class="btn btn-orange" type="submit">Get my rate</button>
-        <div class="est" id="est" aria-live="polite"></div>
-        <p class="fine">Demo form — rates are illustrative and nothing is submitted.</p>
-      </form>
-    </div>
-  </section>
-</main>
+							--><rs-layer id="slider-29-slide-77-layer-2" data-type="text" data-rsp_ch="on"
+							data-xy="xo:0,11px,8px,15px;yo:485px,400px,303px,198px;"
+							data-text="w:normal;s:20,16,12,16;l:25,20,15,20;" data-frame_0="x:-175%;o:1;"
+							data-frame_0_mask="u:t;x:100%;" data-frame_1="e:power3.out;st:1200;sp:1500;"
+							data-frame_1_mask="u:t;" data-frame_999="o:0;st:w;"
+							style="z-index:7;font-family:'Roboto';"> a long established fact that a reader will be distracted by lorem10
+							Stobart<br />
+							a long established fact that a reader will be distracted by 
+						</rs-layer><!--
 
-<footer>
-  <div class="wrap">
-    <div class="fgrid4">
-      <div>
-        <div class="fbrand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1A0D05" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>FasTrans</div>
-        <p>Freight forwarder and customs broker based in Alexandria, Egypt. Ocean, air and road freight to the Gulf, Europe and North Africa.</p>
-        <div class="certs"><span>FIATA</span><span>AEO</span><span>ISO 9001</span></div>
-      </div>
-      <div>
-        <h4>Services</h4>
-        <ul>
-          <li><a href="#services">Ocean freight</a></li>
-          <li><a href="#services">Air freight</a></li>
-          <li><a href="#services">Road freight</a></li>
-          <li><a href="#services">Customs clearance</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#network">Network</a></li>
-          <li><a href="#track">Tracking</a></li>
-          <li><a href="#quote">Get a quote</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li>14 El Horreya Ave, Alexandria, EG</li>
-          <li><a href="tel:+2035550180">+20 3 555 0180</a></li>
-          <li><a href="mailto:ops@fastrans.example">ops@fastrans.example</a></li>
-          <li>Operations desk 24/7</li>
-        </ul>
-      </div>
-    </div>
-    <div class="fbot">
-      <span>© 2026 FasTrans Logistics. All rights reserved.</span>
-      <span>Designed and built by <a href="https://ahmedwal7d.github.io/portfolio/" target="_blank" rel="noopener">Ahmed Walid</a></span>
-    </div>
-  </div>
-</footer>
+							--><a id="slider-29-slide-77-layer-3" class="rs-layer rev-btn" href="" target="_blank"
+							rel="noopener" data-type="button" data-rsp_ch="on"
+							data-xy="xo:0,11px,8px,15px;yo:580px,478px,363px,250px;"
+							data-text="w:normal;s:15,12,9,14;l:50,41,31,40;fw:700;a:center;"
+							data-dim="w:200px,165px,125px,150px;h:50px,41px,31px,40px;minh:0px,none,none,none;"
+							data-padding="r:25,21,16,10;l:25,21,16,10;" data-frame_0="x:100%;" data-frame_0_mask="u:t;"
+							data-frame_1="st:1500;sp:1500;" data-frame_1_mask="u:t;" data-frame_999="o:0;st:w;"
+							data-frame_hover="bgc:#ff3a2d;gs:sliding;bor:0px,0px,0px,0px;bri:120%;"
+							style="z-index:8;background-color:#F88218;font-family:'Poppins';text-transform:uppercase;cursor:pointer;"><i
+								class="fas fa-cog"></i> View services    
+						</a><!--
 
-<button id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
-<div id="toast" role="status" aria-live="polite"></div>
+							--><rs-layer id="slider-29-slide-77-layer-5" data-type="image" data-rsp_ch="on"
+							data-xy="x:r;xo:-181px,-149px,-113px,-191px;y:b;yo:90px,74px,56px,-15px;"
+							data-text="w:normal;s:20,16,12,7;l:0,20,15,9;"
+							data-dim="w:1034px,853px,648px,400px;h:599px,494px,375px,232px;" data-basealign="slide"
+							data-frame_0="x:50,41,31,19;" data-frame_1="st:1700;sp:1500;" data-frame_999="o:0;st:w;"
+							style="z-index:9;"><img src="assets/s-truck-1.png" alt="Img" class="tp-rs-img d-none d-lg-block" width="1034"
+								height="599" data-no-retina>
+						</rs-layer><!--
+							--> </rs-slide>
+					<rs-slide style="position: absolute;" data-key="rs-78" data-title="Slide"
+						data-thumb="assets/slider1-50x100.png" data-in="o:0;" data-out="a:false;">
+						<img src="assets/slider1.png" alt="img" title="slider1" width="1920" height="989"
+							class="rev-slidebg tp-rs-img d-none d-lg-block" data-no-retina>
+						<!--
+--><rs-layer id="slider-29-slide-78-layer-0" data-type="text" data-color="#fa3b0e" data-rsp_ch="on"
+							data-xy="xo:0,10px,7px,15px;yo:270px,222px,168px,104px;"
+							data-text="w:normal;s:20,16,12,16;l:25,20,15,16;fw:500;" data-frame_0="x:-100%;"
+							data-frame_0_mask="u:t;" data-frame_1="sp:1500;" data-frame_1_mask="u:t;"
+							data-frame_999="o:0;st:w;"
+							style="z-index:5;font-family:'Roboto';text-transform:uppercase;">ركزت على الطيران
+						</rs-layer><!--
 
-<script>
-const toastEl=document.getElementById('toast');
-let tT;
-function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('show'),2600);}
+							--><rs-layer id="slider-29-slide-78-layer-1" data-type="text" data-rsp_ch="on"
+							data-xy="xo:0,9px,6px,15px;yo:325px,268px,203px,128px;"
+							data-text="w:normal;s:60,49,37,30;l:65,53,40,30;fw:700;" data-frame_0="o:1;"
+							data-frame_0_chars="d:5;x:105%;o:1;rY:45deg;rZ:90deg;" data-frame_0_mask="u:t;"
+							data-frame_1="st:1000;sp:1200;" data-frame_1_chars="e:power4.inOut;d:10;rZ:0deg;"
+							data-frame_1_mask="u:t;" data-frame_999="o:0;st:w;"
+							style="z-index:6;font-family:'Poppins'; padding-bottom: 10px;"> Energy. Transfor <br />
+							and energy.
+						</rs-layer><!--
 
-document.querySelectorAll('.skel img').forEach(img=>{
-  const box=img.closest('.skel');
-  const done=()=>box.classList.add('loaded');
-  if(img.complete&&img.naturalWidth)done();else{img.addEventListener('load',done);img.addEventListener('error',done);}
-});
+							--><rs-layer id="slider-29-slide-78-layer-2" data-type="text" data-rsp_ch="on"
+							data-xy="xo:0,11px,8px,15px;yo:485px,400px,303px,198px;"
+							data-text="w:normal;s:20,16,12,16;l:25,20,15,20;" data-frame_0="x:-175%;o:1;"
+							data-frame_0_mask="u:t;x:100%;" data-frame_1="e:power3.out;st:1200;sp:1500;"
+							data-frame_1_mask="u:t;" data-frame_999="o:0;st:w;"
+							style="z-index:7;font-family:'Roboto';">نحن نملك أصلين أساسيين، مطار لندن ساوث إند و
+							Stobart<br />
+							Energy. Transformational and maturing business.
+						</rs-layer><!--
 
-const mnav=document.getElementById('mnav'),burger=document.getElementById('burger');
-function openNav(){mnav.classList.add('open');mnav.setAttribute('aria-hidden','false');burger.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';}
-function closeNav(){mnav.classList.remove('open');mnav.setAttribute('aria-hidden','true');burger.setAttribute('aria-expanded','false');document.body.style.overflow='';}
-burger.addEventListener('click',openNav);
-document.getElementById('mclose').addEventListener('click',closeNav);
-mnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav();});
+							--><a id="slider-29-slide-78-layer-3" class="rs-layer rev-btn" href="" target="_blank"
+							rel="noopener" data-type="button" data-rsp_ch="on"
+							data-xy="xo:0,11px,8px,15px;yo:580px,478px,363px,250px;"
+							data-text="w:normal;s:15,12,9,14;l:50,41,31,40;fw:700;a:center;"
+							data-dim="w:200px,165px,125px,150px;h:50px,41px,31px,40px;minh:0px,none,none,none;"
+							data-padding="r:25,21,16,10;l:25,21,16,10;" data-frame_0="x:100%;" data-frame_0_mask="u:t;"
+							data-frame_1="st:1500;sp:1500;" data-frame_1_mask="u:t;" data-frame_999="o:0;st:w;"
+							data-frame_hover="bgc:#ff3a2d;gs:sliding;bor:0px,0px,0px,0px;bri:120%;"
+							style="z-index:8;background-color:#F88218;font-family:'Poppins';text-transform:uppercase;cursor:pointer;"><i
+								class="fas fa-cog"></i>  View services
+						</a><!--
 
-const trackIn=document.getElementById('trackInput'),trackOut=document.getElementById('trackOut');
-document.getElementById('trackBtn').addEventListener('click',()=>{
-  const v=trackIn.value.trim();
-  if(!v){toast('Enter a tracking number, e.g. FT-2481-092');trackIn.focus();return;}
-  document.getElementById('trackId').textContent=v.toUpperCase();
-  trackOut.classList.remove('show');
-  requestAnimationFrame(()=>trackOut.classList.add('show'));
-});
-trackIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('trackBtn').click();}});
+							--><rs-layer id="slider-29-slide-78-layer-5" data-type="image" data-rsp_ch="on"
+							data-xy="x:r;xo:-181px,-149px,-113px,-191px;y:b;yo:90px,74px,56px,-15px;"
+							data-text="w:normal;s:20,16,12,7;l:0,20,15,9;"
+							data-dim="w:1034px,853px,648px,400px;h:599px,494px,375px,232px;" data-basealign="slide"
+							data-frame_0="x:50,41,31,19;" data-frame_1="st:1700;sp:1500;" data-frame_999="o:0;st:w;"
+							style="z-index:9;"><img src="assets/s-truck-1.png" alt="Img" class="tp-rs-img d-none d-lg-block" width="1034"
+								height="599" data-no-retina>
+						</rs-layer><!--
+							--> </rs-slide>
+				</rs-slides>
+			</rs-module>
+		</rs-module-wrap>
+		<!-- END REVOLUTION SLIDER -->
+	</section>
+	<!-- End of Slider section
+	============================================= -->
 
-const rates={ocean:0.42,air:4.6,road:0.95};
-document.getElementById('quoteForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const from=document.getElementById('qFrom').value.trim();
-  const to=document.getElementById('qTo').value.trim();
-  const w=parseFloat(document.getElementById('qWeight').value);
-  const mode=document.getElementById('qMode').value;
-  const mail=document.getElementById('qEmail').value.trim();
-  if(!from||!to){toast('Add the origin and destination first');return;}
-  if(!w||w<=0){toast('Add the shipment weight in kg');return;}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){toast('That email does not look right');return;}
-  const base=rates[mode]*w;
-  const total=Math.max(base,mode==='air'?180:mode==='ocean'?240:120);
-  const est=document.getElementById('est');
-  est.innerHTML='Indicative all-in rate for <b>'+from+' → '+to+'</b>: <b>$'+Math.round(total).toLocaleString('en-US')+'</b> · '+w.toLocaleString('en-US')+' kg by '+mode+'. We reply with the firm rate today.';
-  est.classList.add('show');
-  toast('Rate calculated — this is a demo, nothing was sent');
-});
 
-const toTop=document.getElementById('toTop');
-addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>620),{passive:true});
-toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-const lb=document.getElementById('loadbar');
-lb.style.width='20%';
-addEventListener('load',()=>{lb.style.width='100%';lb.classList.add('done');});
-setTimeout(()=>{lb.style.width='75%';},300);
 
-</script>
+
+	<section id="ft-service-3" class="ft-service-section-3">
+		<div class="container">
+			<div class="ft-section-title-3 headline text-center wow fadeInUp" data-wow-delay="0ms"
+				data-wow-duration="1500ms">
+				<span class="text-uppercase">We specialise in the transportation</span>
+				<h2>Specialist Logistics Services</h2>
+			</div>
+			<div class="ft-service-content-3">
+				<div class="ft-service-content-items-3">
+					<div class="row justify-content-center">
+						<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+							<div class="ft-service-innerbox-3 position-relative">
+								<div class="ft-service-img position-relative">
+									<img src="assets/img/service/ser4.jpg" alt="">
+								</div>
+								<div class="ft-service-text-icon position-relative">
+									<div
+										class="ft-service-icon d-flex align-items-center justify-content-center position-absolute">
+										<i class="fa-regular fa-bell"></i>
+									</div>
+									<div class="ft-service-text position-relative headline pera-content">
+										<h3><a href="service-single.html">Air Freight Service</a></h3>
+										<p>Once your business gets last-mile
+											delivery right, it becomes a hallmark of your service which creates a
+											serious business opportunity.</p>
+									</div>
+								</div>
+								<div class="more-btn position-absolute">
+									<a class="d-flex align-items-center justify-content-center text-uppercase"
+										href="">Read more  <i class="fa-solid fa-arrow-right mx-2"></i></a>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
+							<div class="ft-service-innerbox-3 position-relative">
+								<div class="ft-service-img position-relative">
+									<img src="assets/img/service/ser6.jpg" alt="">
+								</div>
+								<div class="ft-service-text-icon position-relative">
+									<div
+										class="ft-service-icon d-flex align-items-center justify-content-center position-absolute">
+										<i class="fa-brands fa-docker"></i>
+									</div>
+									<div class="ft-service-text position-relative headline pera-content">
+										<h3><a href="">Sea Transportation</a></h3>
+										<p>Once your business gets last-mile
+											delivery right, it becomes a hallmark of your service which creates a
+											serious business opportunity.</p>
+									</div>
+								</div>
+								<div class="more-btn position-absolute">
+									<a class="d-flex align-items-center justify-content-center text-uppercase"
+										href="">Read more  <i class="fa-solid fa-arrow-right mx-2"></i></a>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="400ms" data-wow-duration="1500ms">
+							<div class="ft-service-innerbox-3 position-relative">
+								<div class="ft-service-img position-relative">
+									<img src="assets/img/service/ser8.jpg" alt="">
+								</div>
+								<div class="ft-service-text-icon position-relative">
+									<div
+										class="ft-service-icon d-flex align-items-center justify-content-center position-absolute">
+										<i class="fa-regular fa-paper-plane font-20"></i>
+									</div>
+									<div class="ft-service-text position-relative headline pera-content">
+										<h3><a href="">Road Transportation</a></h3>
+										<p>Once your business gets last-mile
+											delivery right, it becomes a hallmark of your service which creates a
+											serious business opportunity.</p>
+									</div>
+								</div>
+								<div class="more-btn position-absolute">
+									<a class="mx-3 d-flex align-items-center justify-content-center text-uppercase"
+										href=""><p class="mx-3">Read more</p> <i class="fa-solid fa-arrow-right mx-2"></i></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="ft-service-more-btn d-flex flex-wrap justify-content-center align-items-center wow fadeInUp"
+					data-wow-delay="600ms" data-wow-duration="1500ms">
+					<span>Our list of services does not end here. Find out how we can help you and your business.
+					</span> <a class="text-uppercase align-items-center justify-content-center d-flex"
+						href="" target="_blank">More Services    <i class="fa-solid fa-arrow-right mx-2"></i></a>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- End of Service section
+	============================================= -->
+		<!-- start - section ---------------------------------------------------------------- -->
+
+	<section id="ft-about-3" class="ft-about-section-3">
+		<div class="container">
+			<div class="ft-about-content-3">
+				<div class="row">
+					<div class="col-lg-6 wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+						<div class="ft-about-img-wrapper-3 position-relative">
+							<div class="ft-about-img-3">
+								<img src="assets/img/about/ab2.png" alt="">
+							</div>
+							<div class="ft-about-sign-img-text">
+								<span class="sign-shape"><img src="assets/img/shape/sign-sh.png" alt=""></span>
+								<div class="ft-about-sign-img">
+									<img src="assets/img/about/sign.png" alt="">							
+								</div>
+								<div class="ft-about-sign-text">
+									<span>Chris Hamlet</span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-6">
+						<div class="ft-about-text-3">
+							<div class="ft-section-title-3 headline wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+								<span class="text-uppercase">We specialise in the transportation</span>
+								<h2>We are proud of our
+									workforce and have
+								worked hard.</h2>
+							</div>
+							<div class="ft-about-sub-text wow fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
+								This in turn has created a culture we have become respected for, and one that our clients regularly commend us for, feeding back what a pleasure it is to work with both our service staff and the crew members.
+							</div>
+							<div class="ft-about-feature-3 wow fadeInUp" data-wow-delay="400ms" data-wow-duration="1500ms">
+								<div class="row">
+									<div class="col-md-6">
+										<div class="ft-about-feature-text">
+											We are very proud of our workforce and have worked hard to create a business that attracts those people who want to appreciate the importance.
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="ft-about-feature-text">
+											This in turn has created a culture we have become respected for, and one that our clients regularly commend us for feeding back crew members.
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="ft-about-btn-group text-uppercase d-flex wow fadeInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+								<a class="d-flex justify-content-center align-items-center" href="contact.html">Get a quote now!  <i class="fas fa-arrow-right mx-2"></i></a>
+								<a class="d-flex justify-content-center align-items-center" href="about.html">About Us  <i class="fas fa-arrow-right mx-2"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+		<section id="ft-video" class="ft-video-section">
+			<h2 class="text-center"> demonstration video</h2>
+
+		<div class="container mt-4">
+			<div class="ft-video-content position-relative">
+				<div class="ft-video-img-play-btn">
+					<div class="ft-video-img">
+						<img src="https://html.themexriver.com/fastrans/assets/img/bg/v-bg.jpg" alt="">
+					</div>
+					<div class="ft-video-play">
+						<a class="d-flex justify-content-center align-items-center position-relative video_box" href="https://www.youtube.com/watch?v=C4jjFanHZo8">
+							<i class="fas fa-play text-white"></i>
+							<span class="video_btn_border border_wrap-1"></span>
+							<span class="video_btn_border border_wrap-2"></span>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>		
+	</section>	
+	<!-- end - section ---------------------------------------------------------------- -->
+	<!-- Start section  -------------------------------------------------------------------->
+
+	<section id="ft-case-study" class="ft-case-study-section">
+		<div class="ft-case-study-content d-flex">
+			<div class="ft-case-study-items position-relative">
+				<div class="ft-case-study-img position-relative">
+					<img src="assets/img/project/cs1.jpg" alt="">
+				</div>
+				<div class="ft-case-study-text headline pera-content">
+					<span class="serial-no">01</span>
+					<h3><a href="">CT Scanner from Italy to the UK</a></h3>
+					<p>Before anything’s loaded up, there’s de-racking, packing and tracking. There’s surveying and risk assessment. </p>
+				</div>
+				<a class="more-btn d-flex align-items-center justify-content-center" href=""><i class="fas fa-arrow-right"></i></a>
+			</div>
+			<div class="ft-case-study-items position-relative">
+				<div class="ft-case-study-img position-relative">
+					<img src="assets/img/project/cs2.jpg" alt="">
+				</div>
+				<div class="ft-case-study-text headline pera-content">
+					<span class="serial-no">02</span>
+					<h3><a href="">Specialist transport services.</a></h3>
+					<p>Before anything’s loaded up, there’s de-racking, packing and tracking. There’s surveying and risk assessment. </p>
+				</div>
+				<a class="more-btn d-flex align-items-center justify-content-center" href=""><i class="fas fa-arrow-right"></i></a>
+			</div>
+			<div class="ft-case-study-items position-relative">
+				<div class="ft-case-study-img position-relative">
+					<img src="assets/img/project/cs3.jpg" alt="">
+				</div>
+				<div class="ft-case-study-text headline pera-content">
+					<span class="serial-no">03</span>
+					<h3><a href="">Cash Counters to Paddington Station.</a></h3>
+					<p>Before anything’s loaded up, there’s de-racking, packing and tracking. There’s surveying and risk assessment. </p>
+				</div>
+				<a class="more-btn d-flex align-items-center justify-content-center" href=""><i class="fas fa-arrow-right"></i></a>
+			</div>
+			<div class="ft-case-study-items position-relative">
+				<div class="ft-case-study-img position-relative">
+					<img src="assets/img/project/cs4.jpg" alt="">
+				</div>
+				<div class="ft-case-study-text headline pera-content">
+					<span class="serial-no">04</span>
+					<h3><a href="">UK Exhibition support for TENESO Italy.</a></h3>
+					<p>Before anything’s loaded up, there’s de-racking, packing and tracking. There’s surveying and risk assessment. </p>
+				</div>
+				<a class="more-btn d-flex align-items-center justify-content-center" href=""><i class="fas fa-arrow-right"></i></a>
+			</div>
+		</div>
+	</section>
+	<!-- end - section ---------------------------------------------------------------- -->
+
+
+<!-- Start of Fun fact section
+	============================================= -->
+	<section id="ft-funfact-2" class="ft-funfact-section-2" data-background="assets/img/bg/shape-bg.jpg">
+		<div class="container">
+			<div class="ft-section-title-3 headline text-center">
+				<span class="text-uppercase">We specialise in the transportation</span>
+				<h2>Together, we have your logistical
+				challenges covered.</h2>
+			</div>
+			<div class="ft-funfact-content-2 position-relative">
+				<span class="map-bg position-absolute text-center"><img src="assets/img/bg/map.png" alt=""></span>
+				<div class="ft-funfact-inner-items-wrapper position-relative">
+					<div class="row">
+						<div class="col-lg-3 col-md-6">
+							<div class="ft-funfact-inner-items text-center">
+								<div class="text-white  ft-funfact-inner-icon d-flex align-items-center justify-content-center position-relative">
+									<i class="fa-solid font-25 fa-user text-white"></i>
+								</div>
+								<div class="ft-funfact-inner-text headline pera-content">
+									<h3><span class="counter">1656</span></h3>
+									<p>Completed Delivery</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6">
+							<div class="ft-funfact-inner-items text-center">
+								<div class="ft-funfact-inner-icon d-flex align-items-center justify-content-center position-relative">
+									<i class="fa-regular fa-bookmark font-25 text-white"></i>
+								</div>
+								<div class="ft-funfact-inner-text headline pera-content">
+									<h3><span class="counter">1250</span></h3>
+									<p>Satisfied Clients</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6">
+							<div class="ft-funfact-inner-items text-center">
+								<div class="ft-funfact-inner-icon d-flex align-items-center justify-content-center position-relative">
+									<i class="fa-solid fa-dumpster-fire font-25 text-white"></i>
+								</div>
+								<div class="ft-funfact-inner-text headline pera-content">
+									<h3><span class="counter">30</span>+</h3>
+									<p>Awards Winner</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6">
+							<div class="ft-funfact-inner-items text-center">
+								<div class="ft-funfact-inner-icon d-flex align-items-center justify-content-center position-relative">
+									<i class="fa-solid fa-truck font-25 text-white"></i>
+								</div>
+								<div class="ft-funfact-inner-text headline pera-content">
+									<h3><span class="counter">155</span>+</h3>
+									<p>Team Members</p>
+								</div>
+							</div>
+						</div>	
+					</div>
+				</div>
+				<div class="ft-funfact-slug-text text-center">
+					<span>Join over 3000 people who engage with sector. <a href="#">Join Now!</a></span>
+				</div>
+			</div>
+		</div>
+	</section>	
+<!-- End of Fun fact section
+	============================================= -->	
+
+<!-- Start of why choose us section
+	============================================= -->
+	
+
+	
+<!-- Start of testimonial section
+	============================================= -->
+	<section id="ft-testimonial-3" class="ft-testimonial-section-3 position-relative">
+		<div class="container">
+			<div class="ft-testimonial-content-3">
+				<div class="ft-testimonial-slider-wrapper-3 d-flex">
+					<div class="ft-testimonial-slider-img">
+						<img src="assets/img/testimonial/tst-bg.jpg" alt="">
+					</div>
+					<div class="ft-testimonial-slider-area-3">
+						<div class="ft-testimonial-slider-3">
+							<div class="ft-testimonial-slider-items-3 pera-content position-relative">
+								<i class="fa-regular fa-square-check font-25"></i>
+								<p>Recruiting for my required role hadn't been easy so Cast UK jumped in with several desirable candidates for the role.</p>
+								<div class="ft-testimonial-slider-author">
+									<span class="name">Lucy Davies</span>
+									<span class="designation">Head of Supply Chain, Pharma Company</span>
+								</div>
+							</div>
+							<div class="ft-testimonial-slider-items-3 pera-content position-relative">
+								<i class="fa-regular fa-square-check font-25"></i>
+								<p>Recruiting for my required role hadn't been easy so Cast UK jumped in with several desirable candidates for the role.</p>
+								<div class="ft-testimonial-slider-author">
+									<span class="name">Lucy Davies</span>
+									<span class="designation">Head of Supply Chain, Pharma Company</span>
+								</div>
+							</div>
+							<div class="ft-testimonial-slider-items-3 pera-content position-relative">
+								<i class="fa-regular fa-square-check font-25"></i>
+								<p>Recruiting for my required role hadn't been easy so Cast UK jumped in with several desirable candidates for the role.</p>
+								<div class="ft-testimonial-slider-author">
+									<span class="name">Lucy Davies</span>
+									<span class="designation">Head of Supply Chain, Pharma Company</span>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>		
+<!-- End of testimonial section
+	============================================= -->
+
+<!-- Start of Blog section
+	============================================= -->
+	<section id="ft-blog-3" class="ft-blog-section-3">
+		<div class="container">
+			<div class="ft-section-title-3 headline text-center">
+				<span class="text-uppercase">Some of our news from latest blog</span>
+				<h2>Get the latest news, advice &
+				best practice from blog.</h2>
+			</div>
+			<div class="ft-blog-content-3">
+				<div class="blog-slider-3">
+					<div class="ft-item-innerbox">
+						<div class="ft-blog-innerbox-3 position-relative">
+							<div class="ft-blog-img">
+								<img src="assets/img/blog/blg3.3.jpg" alt="">
+							</div>
+							<div class="ft-blog-text headline pera-content position-relative">
+								<div class="ft-blog-meta d-flex justify-content-between">
+									<a href="#"><i class="fas fa-calendar-alt"></i> September 12, 2019</a>
+									<a href="#"><i class="fas fa-user"></i> Admin</a>
+								</div>
+								<h3><a href="blog-single.html">Organisational teams of
+								the are just like families.</a></h3>
+								<a class="more-btn text-uppercase d-flex justify-content-center align-items-center position-absolute" href="blog-single.html">Read More</a>
+							</div>
+						</div>
+					</div>
+					<div class="ft-item-innerbox">
+						<div class="ft-blog-innerbox-3 position-relative">
+							<div class="ft-blog-img">
+								<img src="assets/img/blog/blg3.4.jpg" alt="">
+							</div>
+							<div class="ft-blog-text headline pera-content position-relative">
+								<div class="ft-blog-meta d-flex justify-content-between">
+									<a href="#"><i class="fas fa-calendar-alt"></i> September 12, 2019</a>
+									<a href="#"><i class="fas fa-user"></i> Admin</a>
+								</div>
+								<h3><a href="blog-single.html">From Monday 14th June
+								we look a little different!</a></h3>
+								<a class="more-btn text-uppercase d-flex justify-content-center align-items-center position-absolute" href="blog-single.html">Read More</a>
+							</div>
+						</div>
+					</div>
+					<div class="ft-item-innerbox">
+						<div class="ft-blog-innerbox-3 position-relative">
+							<div class="ft-blog-img">
+								<img src="assets/img/blog/blg3.5.jpg" alt="">
+							</div>
+							<div class="ft-blog-text headline pera-content position-relative">
+								<div class="ft-blog-meta d-flex justify-content-between">
+									<a href="#"><i class="fas fa-calendar-alt"></i> September 12, 2019</a>
+									<a href="#"><i class="fas fa-user"></i> Admin</a>
+								</div>
+								<h3><a href="blog-single.html">The current UK Haulage
+								Market – How will this...</a></h3>
+								<a class="more-btn text-uppercase d-flex justify-content-center align-items-center position-absolute" href="blog-single.html">Read More</a>
+							</div>
+						</div>
+					</div>
+					<div class="ft-item-innerbox">
+						<div class="ft-blog-innerbox-3 position-relative">
+							<div class="ft-blog-img">
+								<img src="assets/img/blog/blg3.3.jpg" alt="">
+							</div>
+							<div class="ft-blog-text headline pera-content position-relative">
+								<div class="ft-blog-meta d-flex justify-content-between">
+									<a href="#"><i class="fas fa-calendar-alt"></i> September 12, 2019</a>
+									<a href="#"><i class="fas fa-user"></i> Admin</a>
+								</div>
+								<h3><a href="blog-single.html">Organisational teams of
+								the are just like families.</a></h3>
+								<a class="more-btn text-uppercase d-flex justify-content-center align-items-center position-absolute" href="blog-single.html">Read More</a>
+							</div>
+						</div>
+					</div>
+					<div class="ft-item-innerbox">
+						<div class="ft-blog-innerbox-3 position-relative">
+							<div class="ft-blog-img">
+								<img src="assets/img/blog/blg3.4.jpg" alt="">
+							</div>
+							<div class="ft-blog-text headline pera-content position-relative">
+								<div class="ft-blog-meta d-flex justify-content-between">
+									<a href="#"><i class="fas fa-calendar-alt"></i> September 12, 2019</a>
+									<a href="#"><i class="fas fa-user"></i> Admin</a>
+								</div>
+								<h3><a href="blog-single.html">From Monday 14th June
+								we look a little different!</a></h3>
+								<a class="more-btn text-uppercase d-flex justify-content-center align-items-center position-absolute" href="blog-single.html">Read More</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>		
+<!-- End of Blog section
+	============================================= -->
+
+<!-- End of why choose us section
+	============================================= -->
+
+
+<!-- Start Of Footer section
+	============================================= -->
+	<footer id="ft-footer-3" class="ft-footer-section-3" data-background="assets/img/bg/f-bg3.jpg">
+
+		<div class="ft-footer-widget-wrapper-3">
+			<div class="container">
+				<div class="ft-footer-content-wrap-3">
+					<div class="row">
+						<div class="col-lg-3 col-md-6">
+							<div class="ft-footer-widget">
+								<div class="ft-footer-logo-widget headline pera-content">
+									<div class="ft-footer-logo">
+										<a href="#"><img src="assets/img/logo/logo2.png" alt=""></a>
+									</div>
+									<p>We work with a passion of taking challenges and creating new ones in advertising sector.</p>
+									<a class="footer-logo-btn text-center text-uppercase" href="about.html">About us</a>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6">
+							<div class="ft-footer-widget">
+								<div class="ft-footer-newslatter-widget pera-content headline">
+									<h3 class="widget-title">Newsletter</h3>
+								
+
+									<div class="d-flex">
+										<span>			<i class="fa fa-envelope" aria-hidden="true"></i></span>
+										<span class="mx-3">	fastrans@gmail.com	</span>
+									
+									</div>
+									<div class="d-flex">
+										<span>			<i class="fa-solid fa-phone"></i></span>
+										<span class="mx-3">	012202887	</span>
+									
+									</div>
+
+									<div class="ft-footer-social ul-li">
+										<ul>
+											<li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+											<li><a href="#"><i class="fab fa-twitter"></i></a></li>
+											<li><a href="#"><i class="fab fa-behance"></i></a></li>
+											<li><a href="#"><i class="fab fa-youtube"></i></a></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6">
+							<div class="ft-footer-widget">
+								<div class="ft-footer-newslatter-widget pera-content headline">
+									<div class="ft-footer-info-widget ul-li ">
+										<h3 class="widget-title">Important links</h3>
+										<ul id="m-main-nav" class="navbar-nav text-capitalize clearfix mt-0 pt-0">
+											<li class="dropdown mt-2">
+												<a href="index.html">Home</a>
+											
+											</li>
+											<li><a href="about.html">About</a></li>
+										
+											<li class="dropdown mt-2">
+												<li><a href="contact.html">Contact</a></li>
+											
+											</li>
+											<li class="dropdown mt-2">
+												<li><a href="shipments.html">shipments </a></li>
+									
+											</li>
+											<li class="dropdown mt-2">
+												<li><a href="Ourservices.html">Our services</a></li>
+											
+											</li>
+											<li class="dropdown mt-2">
+												<li><a href="workingmethods.html">working methods</a></li>
+											
+											</li>
+										</ul>
+						
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6">
+							<div class="ft-footer-widget ul-li-block headline pera-content">
+								<div class="gallery-widget clearfix">
+									<h3 class="widget-title">Gallery </h3>
+									<ul class="zoom-gallery">
+										<li><a href="assets/img/gallery/gl1.jpg" data-source="assets/img/gallery/gl1.jpg"><img src="assets/img/gallery/gl1.jpg" alt=""></a></li>
+										<li><a href="assets/img/gallery/gl2.jpg" data-source="assets/img/gallery/gl2.jpg"><img src="assets/img/gallery/gl2.jpg" alt=""></a></li>
+										<li><a href="assets/img/gallery/gl3.jpg" data-source="assets/img/gallery/gl3.jpg"><img src="assets/img/gallery/gl3.jpg" alt=""></a></li>
+										<li><a href="assets/img/gallery/gl4.jpg" data-source="assets/img/gallery/gl4.jpg"><img src="assets/img/gallery/gl4.jpg" alt=""></a></li>
+										<li><a href="assets/img/gallery/gl5.jpg" data-source="assets/img/gallery/gl4.jpg"><img src="assets/img/gallery/gl5.jpg" alt=""></a></li>
+										<li><a href="assets/img/gallery/gl6.jpg" data-source="assets/img/gallery/gl4.jpg"><img src="assets/img/gallery/gl6.jpg" alt=""></a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="ft-footer-copyright text-center">
+						<span>© 2021 Active 4 Web - Transport Services. All rights reserved.</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>	
+<!-- End of Footer section
+	============================================= -->
+	<!-- End of Footer section
+	============================================= -->
+	<!-- For Js Library -->
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/bootstrap.min.js"></script>
+	<script src="assets/js/popper.min.js"></script>
+	<script src="assets/js/jquery-ui.min.js"></script>
+	<script src="assets/js/jquery.ui.touch-punch.min.js"></script>
+	<script src="assets/js/jquery.magnific-popup.min.js"></script>
+	<script src="assets/js/appear.js"></script>
+	<script src="assets/js/slick.js"></script>
+	<script src="assets/js/jquery.counterup.min.js"></script>
+	<script src="assets/js/waypoints.min.js"></script>
+	<script src="assets/js/imagesloaded.pkgd.min.js"></script>
+	<script src="assets/js/jquery.filterizr.js"></script>
+	<script src="assets/js/jquery.mCustomScrollbar.concat.min.js"></script>
+	<script src="assets/js/wow.min.js"></script>
+	<script src="assets/js/jquery.cssslider.min.js"></script>
+	<script src="assets/js/rbtools.min.js"></script>
+	<script src="assets/js/rs6.min.js"></script>
+	<script src="assets/js/all.js"></script>
+	<script src="assets/js/script.js"></script>
 </body>
+
 </html>
